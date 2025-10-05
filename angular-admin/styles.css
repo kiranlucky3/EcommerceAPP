@@ -1,0 +1,12 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 10px;
+}
+form label {
+  display: inline-block;
+  width: 100px;
+  margin-bottom: 6px;
+}
+form input, form select {
+  margin-bottom: 10px;
+}

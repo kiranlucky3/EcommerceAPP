@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html ng-app="adminApp">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body ng-controller="ProductController as pc">
+
+  <h1>Product Admin Dashboard</h1>
+
+  <form ng-submit="pc.addProduct()">
+    <label>Name:</label>
+    <input type="text" ng-model="pc.newProduct.name" required />
+    <br />
+
+    <label>Description:</label>
+    <input type="text" ng-model="pc.newProduct.description" />
+    <br />
+
+    <label>Price:</label>
+    <input type="number" step="0.01" ng-model="pc.newProduct.price" required />
+    <br />
+
+    <label>Group:</label>
+    <select ng-model="pc.newProduct.group" required>
+      <option value="group1">group1</option>
+      <option value="group2">group2</option>
+      <option value="group3">group3</option>
+    </select>
+    <br />
+
+    <label>Recommended: </label>
+    <input type="checkbox" ng-model="pc.newProduct.recommended_flag" />
+    <br />
+
+    <button type="submit">Add Product</button>
+  </form>
+
+  <hr />
+  <button ng-click="pc.fetchAllProducts()">Show All Products</button>
+
+<div ng-repeat="(group, products) in pc.groupedProducts">
+  <h3>{{group}}</h3>
+  <ul>
+    <li ng-repeat="product in products">
+      {{product.name}} - {{product.price | currency}} - Recommended: {{product.recommended_flag}}
+    </li>
+  </ul>
+</div>
+
+
+  <h2>Products</h2>
+  <button ng-click="pc.fetchProducts()">Refresh List</button>
+
+  <ul>
+    <li ng-repeat="product in pc.products">
+      {{product.name}} - {{product.price | currency}} - {{product.group}} - Recommended: {{product.recommended_flag}}
+    </li>
+  </ul>
+
+  <script src="app.js"></script>
+  <script src="services.js"></script>
+  <script src="controllers.js"></script>
+</body>
+</html>
